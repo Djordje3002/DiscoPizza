@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Disco Pizza — Pizza &amp; Vinyl</title>
+  <meta name="description" content="Give the turntable a spin. Pick a wood-fired pizza or remix four different quarters into your very own Disco Pizza.">
+  <meta name="theme-color" content="#fff3db">
+  <meta property="og:title" content="Disco Pizza — Pizza &amp; Vinyl">
+  <meta property="og:image" content="https://djordje3002.github.io/DiscoPizza/assets/club.webp">
+  <link rel="icon" href="assets/vinyl.svg">
+  <link rel="preload" href="assets/anton.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/honey.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="menu.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7.5h16l1 12q0 2-2 2H5q-2 0-2-2zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2C10 6 12 18 18 18h4m-4-4 4 4-4 4M2 18h2q2 0 5-3m5-6q2-3 4-3h4m-4-4 4 4-4 4"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path d="M20 0C22 15 25 18 40 20 25 22 22 25 20 40 18 25 15 22 0 20 15 18 18 15 20 0" fill="currentColor"/></symbol>
+    <symbol id="flame" viewBox="0 0 90 94">
+      <g stroke="#171511" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#fa4026" d="M40 88C3 84 1 59 14 36Q14 48 23 48C11 26 53 24 43 4Q72 17 64 45Q75 40 75 27C94 61 77 91 40 88Z"/>
+        <path fill="#171511" d="M12 46l29-2 1 4 7-1 1-4 27-2Q78 62 63 61 53 63 49 51L42 52Q40 67 26 64 14 64 12 46Z"/>
+        <path stroke="#fff5dd" stroke-width="2.8" d="M23 55l5-6m32 4 5-6"/>
+        <path fill="none" d="M34 72q13 9 25-6m-4 0 5-1 1 4"/>
+      </g>
+    </symbol>
+  </svg>
+  <main>
+    <section class="catalog" id="menu" aria-label="Pizza menu" aria-roledescription="carousel">
+      <header class="top">
+        <a class="logo" href="#menu" aria-label="Disco Pizza home"><span>Disc<img src="assets/vinyl.svg" width="40" height="40" alt=""></span><b>Pizza</b></a>
+        <nav aria-label="Main navigation" id="nav">
+          <a href="#menu" aria-current="location">Menu</a><a href="#mixer">Slice Mixer</a><a href="#club">The Club</a>
+        </nav>
+        <div class="actions">
+          <button id="motion" aria-label="Pause rotation" title="Pause rotation"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="motion-label">Pause spin</span></button>
+          <button class="bag-button" aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg> Bag <span class="count">0</span></button>
+          <button id="hamburger" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </header>
+      <div class="hero">
+        <div class="details">
+          <div class="eyebrow"><span class="flash">Track <b id="number">01</b></span><span class="line"></span><span id="type">Sweet &amp; spicy</span></div>
+          <div class="sleeve" aria-live="polite" aria-atomic="true">
+            <h1><span>Hot</span><span>Honey</span></h1>
+            <svg class="rays" viewBox="0 0 72 76" aria-hidden="true"><path d="M2 48Q15 4 20 5T30 12L8 51Q2 56 2 48M18 57Q52 21 58 25T64 36L22 62Q15 64 18 57M30 68Q69 57 70 63T69 75L30 73Q23 70 30 68Z"/></svg>
+          </div>
+          <p id="description">Cup pepperoni, fior di latte, San Marzano tomato, fresh basil and a drizzle of hot honey.</p>
+          <button class="buy" id="add">Add to bag <span class="dash"></span> <span id="price">€16</span><svg class="icon"><use href="#plus"/></svg></button>
+        </div>
+        <div class="player">
+          <div class="deck">
+            <div class="vinyl"></div>
+            <div class="record" id="record" role="group" aria-label="Drag the pizza to spin and switch tracks">
+              <div id="spin"><div id="track"><img src="assets/honey.webp" class="pizza" draggable="false" alt="Hot Honey pepperoni pizza" fetchpriority="high" width="1254" height="1254"></div></div>
+            </div>
+            <img class="arm" src="assets/arm.svg" alt="" width="170" height="410">
+            <svg class="sticker" viewBox="0 0 160 160" role="img" aria-label="12 inch wood-fired pizza">
+              <defs><path id="top" d="M26 83a54 54 0 1 1 108 0"/><path id="bottom" d="M16 80a64 64 0 0 0 128 0"/></defs>
+              <circle cx="80" cy="80" r="77" fill="#ffd744" stroke="#191714" stroke-width="3.6"/>
+              <g class="stamp"><text><textPath href="#top" startOffset="50%">WOOD FIRED</textPath></text>
+              <text><textPath href="#bottom" startOffset="50%">12 INCH PIE</textPath></text>
+              <path d="M19 75l3 7 7 2-7 3-3 7-2-7-7-3 7-2zm122 0 3 7 7 2-7 3-3 7-2-7-7-3 7-2z"/></g>
+              <use href="#flame" x="37" y="33" width="86" height="91"/>
+            </svg>
+            <div class="spin-note" aria-hidden="true"><svg viewBox="0 0 90 66"><path d="M83 60C83 32 51 18 46 35 41 54 75 43 56 22 44 9 26 8 7 14M17 3 5 15l16 8"/></svg>Spin me!</div>
+            <svg class="sparkles" viewBox="0 0 100 114" aria-hidden="true"><use href="#spark" x="1" y="29" width="69" height="80"/><use href="#spark" x="57" width="34" height="45"/></svg>
+          </div>
+          <div class="transport" role="group" aria-label="Choose a pizza">
+            <button class="circle prev" aria-label="Previous pizza"><svg class="icon"><use href="#right"/></svg></button>
+            <div id="tracks"></div>
+            <button class="circle next" aria-label="Next pizza"><svg class="icon"><use href="#right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <a class="band" href="#mixer" aria-label="Scroll to the slice mixer"><div>Mix your slices ✦ Wood fired ✦ Hand stretched ✦ 48 hour dough ✦ </div></a>
+    </section>
+    <section id="mixer" class="mixer" aria-labelledby="mix-title">
+      <div class="worktop">
+        <div class="tray">
+          <div id="quarters" role="group" aria-label="Change a quarter of the pizza"></div>
+          <span class="hint">Tap a slice!<svg viewBox="0 0 94 62" aria-hidden="true"><path d="M6 7q12 50 79 32m-13-9 14 9-10 15"/></svg></span>
+        </div>
+        <div class="controls">
+          <div class="eyebrow"><span class="flash">Side B</span><span class="line"></span>Build your own</div>
+          <h2 id="mix-title">Slice <i>Mixer</i></h2>
+          <p>Four quarters, one pizza. Tap a quarter to switch its flavour, or let the DJ pick.</p>
+          <div id="selectors"></div>
+          <div class="mix-tools">
+            <button id="add-mix" class="buy">Add mix <span class="dash"></span> <span id="mix-price"></span><svg class="icon"><use href="#plus"/></svg></button>
+            <button id="shuffle"><svg class="icon"><use href="#shuffle"/></svg>Shuffle</button>
+          </div>
+        </div>
+      </div>
+      <button class="bag-button secondary" aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg> Bag <span class="count">0</span></button>
+    </section>
+    <section class="club" id="club" aria-labelledby="club-title">
+      <figure><img loading="lazy" width="1536" height="1024" src="assets/club.webp" alt="Pepperoni pizza and a turntable on the counter beside the wood-fired oven"></figure>
+      <div class="liner">
+        <div class="eyebrow"><span class="flash">The club</span><span class="line"></span>Pizza &amp; vinyl</div>
+        <h2 id="club-title">Dough by day.<br><i>Disco by night.</i></h2>
+        <p>We give our dough 48 hours to rise and a minute and a half in the wood oven. Just enough time to flip the record.</p>
+        <p>When the lights go down, the booth opens up. Bring a vinyl you love and we’ll give it a spin.</p>
+        <a class="buy" href="#menu">Back to the menu <svg class="icon"><use href="#right"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer><a class="logo" href="#menu" aria-label="Disco Pizza home"><span>Disc<img src="assets/vinyl.svg" width="40" height="40" alt=""></span><b>Pizza</b></a><p>Disco Pizza · A fictional pizzeria</p><a href="#mixer">Slice Mixer ↗</a></footer>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-header"><h2 id="cart-title">Your bag</h2><button class="circle" id="close" aria-label="Close bag"><svg class="icon"><use href="#plus"/></svg></button></div>
+    <div id="items"></div>
+    <div id="bill">
+      <div class="total">Total <span id="sum"></span></div>
+      <p>Demo checkout only. No payment or order will be sent.</p>
+      <button id="checkout" class="buy">Finish demo order <svg class="icon"><use href="#right"/></svg></button>
+    </div>
+  </dialog>
+  <div class="toast" role="status"></div>
+  <noscript>Enable JavaScript to switch pizzas and mix slices.</noscript>
+</body>
+</html>
