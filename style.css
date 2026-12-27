@@ -219,7 +219,7 @@ body:has(dialog[open]){overflow:hidden}
   .rays{left:100%;top:-.17em;width:.35em}
   .player{order:2;padding-right:0;gap:clamp(10px,1.7svh,18px)}
   .deck{width:min(75vw,39svh,425px);min-width:225px}
-  .spin-note{font-size:clamp(19px,5.2vw,28px);right:-14%}
+  .spin-note{font-size:clamp(19px,5.2vw,28px);right:-11%}
   .spin-note svg{right:25%;width:60%}
   .sticker{width:26%;left:-1%}
   .transport{gap:18px}
@@ -257,11 +257,13 @@ body:has(dialog[open]){overflow:hidden}
   .transport{gap:10px}
   #tracks{gap:5px}
   .pick{width:39px}
-  .spin-note{right:-12%}
-  .mix-tools{gap:12px}
+  .spin-note{right:-9%}
+  .mix-tools{gap:14px}
+  #shuffle{font-size:14px;gap:.4em}
   .mix-tools .buy{padding:.9em 1em;font-size:14px}
   #selectors{gap:6px}
-  #selectors select{font-size:13px;padding-right:1.5em}
+  #selectors select{font-size:12px;padding-right:1.5em;padding-left:2.3em}
+  .quad{left:.55em;width:.86em;height:.86em}
   #selectors label::after{right:.6em}
   .cart-row{gap:10px}
   .preview{width:55px}

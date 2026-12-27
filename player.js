@@ -225,7 +225,7 @@ const sprites = mix.map(() => {
 })
 document.body.append(flight)
 const vinyl = $('.vinyl'), quarters = $('#quarters'), club = $('.club'), clubImg = $('.club img')
-const tray = $('.tray'), tag = $('.sticker'), note = $('.spin-note'), stars = $('.sparkles')
+const tag = $('.sticker'), note = $('.spin-note'), stars = $('.sparkles')
 let start, end, distance, sceneStart, sceneEnd, view, clubTop, active = true
 function centre(node) {
   const r = node.getBoundingClientRect()
@@ -248,7 +248,7 @@ function paint() {
   if (!start) return
   const scroll = window.scrollY
   const p = clamp((scroll - sceneStart) / (sceneEnd - sceneStart))
-  active = scroll < sceneEnd && !document.hidden && !cart.open
+  active = scroll <= sceneStart && !document.hidden && !cart.open
   spin.style.transform = 'rotate('+angle+'deg)'
   const fly = !reduce.matches && p>0 && p<1
   if (fly) {
@@ -256,8 +256,11 @@ function paint() {
     const size = (start.size + t*(end.size-start.size))*(1-spread*.25)
     const px = start.x + t*(end.x-start.x) - start.size/2
     const py = start.y + t*distance - start.size/2
-    const twist = angle % 360
-    const rotation = twist + (360-twist)*t
+    // Freeze the starting angle while scrolling. The scrubbing path must be reversible.
+    const twist = (angle % 360 + 360) % 360
+    const rotation = twist + (twist > 270 ? 720-twist : 360-twist)*t
+    const narrow = compact.matches
+    const split = narrow ? Math.sin(Math.PI * clamp((p-.02)/.96)) : 0
     flight.style.width = start.size+'px'
     flight.style.transform = 'translate3d('+px+'px,'+py+'px,0) rotate('+rotation+'deg) scale('+size/start.size+')'
     sprites.forEach(({cell,from,to},i) => {
@@ -265,7 +268,11 @@ function paint() {
       if (to.getAttribute('src') !== image(mix[i])) to.src = image(mix[i])
       to.style.opacity = clamp((p-.33-i*.04)/.24)
       from.style.opacity = 1-clamp((p-.45-i*.04)/.20)
-      cell.style.transform = 'translate('+(x(i)*spread*33)+'%,'+(y(i)*spread*33)+'%) rotate('+(spread*x(i)*y(i)*14)+'deg)'
+      // On phones the two platters are stacked. Move slices out to the
+      // edges of the screen so they leave the menu controls in the clear.
+      const dx = narrow ? x(i)*split*window.innerWidth*.68*start.size/size : 0
+      const side = narrow ? 'rotate('+(-rotation)+'deg) translateX('+dx+'px) rotate('+rotation+'deg) ' : ''
+      cell.style.transform = side+'translate('+(x(i)*spread*33)+'%,'+(y(i)*spread*33)+'%) rotate('+(spread*x(i)*y(i)*14)+'deg)'
     })
   }
   flight.hidden = !fly
@@ -289,7 +296,6 @@ function frame(time) {
     angle = (angle + dt*(.009+velocity) + 360) % 360
     velocity *= Math.exp(-dt/230)
     spin.style.transform = 'rotate('+angle+'deg)'
-    if (!flight.hidden) paint()
     requestTick()
   } else last = 0
 }
@@ -374,7 +380,7 @@ function renderBag(done=false) {
     empty.innerHTML = '<svg aria-hidden="true"><use href="#flame"/></svg>'
     empty.append(el('h3','',done ? 'That’s a wrap!' : 'Nothing spinning'),
       el('p','',done ? 'Demo complete. No order or payment was sent.' : 'Your bag is empty. Pick a pizza to get started.'),
-      button('buy','Back to menu',() => { cart.close(); catalog.scrollIntoView() },'Back to menu'))
+      button('buy','Back to menu',() => { cart.close(); location.hash = 'menu'; catalog.scrollIntoView() },'Back to menu'))
     rows.append(empty)
     return
   }

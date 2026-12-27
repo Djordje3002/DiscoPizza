@@ -11,16 +11,16 @@
   <link rel="icon" href="assets/vinyl.svg">
   <link rel="preload" href="assets/anton.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/honey.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="menu.js"></script>
-  <script defer src="player.js"></script>
+  <script defer src="player.js?v=2"></script>
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7.5h16l1 12q0 2-2 2H5q-2 0-2-2zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
-    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2C10 6 12 18 18 18h4m-4-4 4 4-4 4M2 18h2q2 0 5-3m5-6q2-3 4-3h4m-4-4 4 4-4 4"/></symbol>
+    <symbol id="shuffle-icon" viewBox="0 0 24 24"><path d="M2 6h2C10 6 12 18 18 18h4m-4-4 4 4-4 4M2 18h2q2 0 5-3m5-6q2-3 4-3h4m-4-4 4 4-4 4"/></symbol>
     <symbol id="spark" viewBox="0 0 40 40"><path d="M20 0C22 15 25 18 40 20 25 22 22 25 20 40 18 25 15 22 0 20 15 18 18 15 20 0" fill="currentColor"/></symbol>
     <symbol id="flame" viewBox="0 0 90 94">
       <g stroke="#171511" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
@@ -94,7 +94,7 @@
           <div id="selectors"></div>
           <div class="mix-tools">
             <button id="add-mix" class="buy">Add mix <span class="dash"></span> <span id="mix-price"></span><svg class="icon"><use href="#plus"/></svg></button>
-            <button id="shuffle"><svg class="icon"><use href="#shuffle"/></svg>Shuffle</button>
+            <button id="shuffle"><svg class="icon"><use href="#shuffle-icon"/></svg>Shuffle</button>
           </div>
         </div>
       </div>
