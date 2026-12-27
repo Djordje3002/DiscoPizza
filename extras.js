@@ -23,8 +23,9 @@
   $('#add-box').onclick = e => add(mix,e.currentTarget)
   function foldBox(p) {
     const turn = ease(p/.92), close = ease((p-.09)/.62), land = ease((p-.7)/.27)
-    const zoom = lerp(compact.matches ? .62:.73,1,turn)+.035*Math.sin(land*Math.PI)
-    pack.style.transform = 'translateY('+lerp(34,0,close)+'%) rotateX('+lerp(47,21,turn)+'deg) rotateZ('+lerp(-14,12,turn)+'deg) scale('+zoom+')'
+    // Scale the depth too, so the upright lid and the floor remain the same size.
+    const zoom = lerp(compact.matches ? .72:.69,1,turn)+.035*Math.sin(land*Math.PI)
+    pack.style.transform = 'translateY('+lerp(34,0,close)+'%) rotateX('+lerp(47,21,turn)+'deg) rotateZ('+lerp(-14,12,turn)+'deg) scale3d('+[zoom,zoom,zoom].join(',')+')'
     lid.style.transform = 'translateZ(var(--depth)) rotateX('+lerp(109,0,close)+'deg)'
     pie.style.filter = 'brightness('+(1-close*.42)+')'
     seal.style.opacity = clamp(land*4)
