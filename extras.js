@@ -23,8 +23,8 @@
   $('#add-box').onclick = e => add(mix,e.currentTarget)
   function foldBox(p) {
     const turn = ease(p/.92), close = ease((p-.09)/.62), land = ease((p-.7)/.27)
-    const zoom = (compact.matches ? .91:1)*(lerp(.86,1,turn)+.035*Math.sin(land*Math.PI))
-    pack.style.transform = 'translateY('+lerp(28,0,close)+'%) rotateX('+lerp(47,21,turn)+'deg) rotateZ('+lerp(-14,12,turn)+'deg) scale('+zoom+')'
+    const zoom = lerp(compact.matches ? .62:.73,1,turn)+.035*Math.sin(land*Math.PI)
+    pack.style.transform = 'translateY('+lerp(34,0,close)+'%) rotateX('+lerp(47,21,turn)+'deg) rotateZ('+lerp(-14,12,turn)+'deg) scale('+zoom+')'
     lid.style.transform = 'translateZ(var(--depth)) rotateX('+lerp(109,0,close)+'deg)'
     pie.style.filter = 'brightness('+(1-close*.42)+')'
     seal.style.opacity = clamp(land*4)
@@ -63,8 +63,9 @@
       print.style.transform = 'translate('+shift+'%,'+rise+'%) rotate('+spin+'deg) scale('+(1-.05*waiting)+')'
       print.style.opacity = 1-ease((leave-.57)/.4)
       photos[i].style.scale = 1+.055*clamp(1+delta,0,2)
-      captions[i].style.opacity = 1-ease((Math.abs(delta)-.21)/.45)
-      captions[i].style.transform = 'translateY('+(-clamp(delta,-1,1)*18)+'%)'
+      const shiftText = ease((Math.abs(delta)-.28)/.44)
+      captions[i].style.opacity = 1-ease((shiftText-.6)/.4)
+      captions[i].style.transform = 'translateY('+(-Math.sign(delta)*shiftText*106)+'%)'
     })
     meter.style.transform = 'scaleX('+((1+pos)/3)+')'
   }
