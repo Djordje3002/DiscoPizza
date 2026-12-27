@@ -10,12 +10,21 @@ const Disco = (() => {
     { id:'pistacchio', title:'Pesto Pop', price:1700, label:'Nutty & creamy', color:'#a32243', paper:'#ffe0d8',
       description:'Pistachio pesto, silky mortadella, torn burrata, crushed pistachios and basil.' },
   ]
+  const drinks = [
+    { title:'Arancia', price:400, label:'Blood orange', paper:'#ffb346', ink:'#922908', note:'Sicilian blood orange, a twist of bitter peel and plenty of bubbles.' },
+    { title:'Limone', price:350, label:'Lemon', paper:'#fbe868', ink:'#144f33', note:'Sharp lemon, a little sweetness and a clean, fizzy finish.' },
+    { title:'Ciliegia', price:450, label:'Sour cherry', paper:'#ffbacc', ink:'#991536', note:'Tart cherry and a squeeze of lime, with a deep ruby pour.' },
+  ]
+  // Keep existing numerical pizza IDs valid. A drink is a single item, never a quarter.
+  const products = [...menu, ...drinks]
+  const isDrink = ids => ids.length === 1 && ids[0] >= menu.length
+  const nameOf = ids => ids.length === 1 ? products[ids[0]].title : 'Slice Mixer'
   const image = id => 'assets/' + menu[id].id + '.webp'
   const money = cents => '€' + (cents / 100).toFixed(cents % 100 ? 2 : 0)
-  const unit = ids => ids.reduce((value, id) => value + menu[id].price, 0) / ids.length
+  const unit = ids => ids.reduce((value, id) => value + products[id].price, 0) / ids.length
   const total = bag => bag.reduce((sum, row) => sum + row.qty * unit(row.ids), 0)
   const valid = ids => Array.isArray(ids) && [1,4].includes(ids.length) &&
-    ids.every(n => Number.isInteger(n) && n >= 0 && n < menu.length)
+    ids.every(n => Number.isInteger(n) && n >= 0 && n < (ids.length === 1 ? products.length : menu.length))
 
   function change(bag, ids, by) {
     if (!valid(ids) || !Number.isInteger(by)) return bag
@@ -41,6 +50,6 @@ const Disco = (() => {
     if (ids.join() === previous.join()) ids.push(ids.shift())
     return ids
   }
-  return { menu, image, money, unit, total, change, restore, shuffle }
+  return { menu, drinks, isDrink, nameOf, image, money, unit, total, change, restore, shuffle }
 })()
 if (typeof module === 'object') module.exports = Disco

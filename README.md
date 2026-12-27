@@ -1,6 +1,6 @@
 # Disco Pizza
 
-**[Spin the menu](https://djordje3002.github.io/DiscoPizza/)** · **[Make a four-way pizza](https://djordje3002.github.io/DiscoPizza/#mixer)** · **[Visit the club](https://djordje3002.github.io/DiscoPizza/#club)**
+**[Spin the menu](https://djordje3002.github.io/DiscoPizza/)** · **[Mix a pizza](https://djordje3002.github.io/DiscoPizza/#mixer)** · **[Box it up](https://djordje3002.github.io/DiscoPizza/#box)** · **[House sodas](https://djordje3002.github.io/DiscoPizza/#drinks)** · **[Kitchen](https://djordje3002.github.io/DiscoPizza/#kitchen)** · **[The club](https://djordje3002.github.io/DiscoPizza/#club)**
 
 Disco Pizza is a fictional pizzeria and vinyl listening bar. Each recipe is a record on a turntable. Scroll down and the pizza separates into four pieces, then lands on a second platter where you can build a custom pie.
 
@@ -26,12 +26,23 @@ The four positions are independent, giving **256 arrangements**. The price is th
 
 The bag keeps an exact copy of each arrangement, so editing the mixer leaves previous orders intact. Matching pizzas share a quantity control. Local storage keeps the bag across reloads when available. Checkout is a local demonstration that clears the bag without collecting personal details, charging money or sending an order.
 
+## From the box to the dance floor
+
+The takeaway scene brings your four picks into a folding box. Scroll to swing the lid shut, or use the button to open and close it. The printed ticket stays in sync with the mixer. Both add buttons put the same recipe in the bag.
+
+[![Three flavours of Disco house soda](assets/soda.webp)](https://djordje3002.github.io/DiscoPizza/#drinks)
+
+Choose **Arancia** (€4), **Limone** (€3.50) or **Ciliegia** (€4.50) with a swipe, an arrow or a tap on a can. Each flavour has its own price and quantity in the bag.
+
+The kitchen follows the dough, sauce and wood firing through three photographs. Scroll to lift each print off the stack or use the chapter buttons. At the end of the page, move the pointer across the mirrored disco ball and try **Change lights**.
+
 ## How the animation works
 
 1. The turntable measures the pointer angle relative to the disc centre. Release velocity decays over time. The tonearm pivots around its mount when the record changes.
 2. The page measures the two platters after fonts load and on resize. Scroll position controls the translation, scale, rotation and separation of four clipped images between them. Scrolling back reverses the transition.
 3. The same image coordinates render the mixer, flying pizza and miniature bag previews. The browser reuses the four WebP files.
 4. Continuous rotation stops while the bag is open or the menu is out of view. The reduced motion preference disables the automatic spin and animated handoff on first load.
+5. The box uses CSS 3D transforms and a shared hinge for the two sides of the lid. The closing scene projects rings of mirror tiles onto a canvas. It redraws only while visible and caps the animation at about 30 frames per second.
 
 ## Run locally
 
@@ -56,7 +67,8 @@ Run `node --test` with Node.js 20 or later. The tests cover all 256 arrangements
 | [index.html](index.html) | Menu, mixer, club, bag dialog and vector illustrations |
 | [style.css](style.css) | Responsive layout, vinyl grooves, type, colour and motion |
 | [player.js](player.js) | Pointer gestures, scroll choreography, quarter editing and bag interactions |
-| [menu.js](menu.js) | Recipes, integer-cent pricing, shuffle and bag operations |
+| [menu.js](menu.js) | Recipes, drinks, integer-cent pricing, shuffle and bag operations |
+| [extras.js](extras.js) and [extras.css](extras.css) | Folding box, soda carousel, kitchen photos and mirror ball |
 | [assets](assets) | Generated food and club photography, tonearm SVG, record icon and local fonts |
 | [tests/menu.test.js](tests/menu.test.js) | Dependency-free tests for the menu and ordering model |
 

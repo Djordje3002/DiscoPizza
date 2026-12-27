@@ -11,9 +11,11 @@
   <link rel="icon" href="assets/vinyl.svg">
   <link rel="preload" href="assets/anton.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/honey.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="menu.js"></script>
-  <script defer src="player.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="extras.css?v=3">
+  <script defer src="menu.js?v=3"></script>
+  <script defer src="player.js?v=3"></script>
+  <script defer src="extras.js?v=3"></script>
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +38,7 @@
       <header class="top">
         <a class="logo" href="#menu" aria-label="Disco Pizza home"><span>Disc<img src="assets/vinyl.svg" width="40" height="40" alt=""></span><b>Pizza</b></a>
         <nav aria-label="Main navigation" id="nav">
-          <a href="#menu" aria-current="location">Menu</a><a href="#mixer">Slice Mixer</a><a href="#club">The Club</a>
+          <a href="#menu" aria-current="location">Menu</a><a href="#mixer">Slice Mixer</a><a href="#drinks">Drinks</a><a href="#kitchen">Kitchen</a><a href="#club">The Club</a>
         </nav>
         <div class="actions">
           <button id="motion" aria-label="Pause rotation" title="Pause rotation"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="motion-label">Pause spin</span></button>
@@ -96,9 +98,83 @@
             <button id="add-mix" class="buy">Add mix <span class="dash"></span> <span id="mix-price"></span><svg class="icon"><use href="#plus"/></svg></button>
             <button id="shuffle"><svg class="icon"><use href="#shuffle-icon"/></svg>Shuffle</button>
           </div>
+          <a class="to-box" href="#box">See your box ↓</a>
         </div>
       </div>
       <button class="bag-button secondary" aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg> Bag <span class="count">0</span></button>
+    </section>
+    <section class="packing" id="box" aria-labelledby="box-title">
+      <div class="packing-stage">
+        <button class="bag-button secondary" aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg> Bag <span class="count">0</span></button>
+        <div class="pack-intro">
+          <div class="eyebrow"><span class="flash">Takeaway</span><span class="line"></span>12 inch pie</div>
+          <h2 id="box-title">Your mix.<br><i>To go.</i></h2>
+          <div class="receipt">
+            <div class="ticket-top">Your four quarters <a href="#mixer">Edit ↗</a></div>
+            <ol id="order-list"></ol>
+            <button class="buy" id="add-box">Add mix <span class="dash"></span> <span id="box-price"></span><svg class="icon"><use href="#plus"/></svg></button>
+          </div>
+        </div>
+        <div class="studio" aria-hidden="true">
+          <div class="package">
+            <div class="box-floor"></div>
+            <div class="wall back"></div><div class="wall left"></div><div class="wall right"></div>
+            <div id="packed-pie"></div>
+            <div class="wall front"><em>Disco Pizza</em>✦<em>Made to spin</em></div>
+            <div class="hinge">
+              <div class="cover-in"><span>Nice mix!</span><svg><use href="#spark"/></svg></div>
+              <div class="cover-out">
+                <div class="box-brand">Disco</div>
+                <div class="box-label">Pizza &amp; Vinyl</div>
+                <div class="box-flame"><svg><use href="#flame"/></svg></div>
+                <span class="box-sign">Hot off the press!</span>
+                <svg class="glint"><use href="#spark"/></svg><svg class="glint"><use href="#spark"/></svg>
+              </div>
+            </div>
+            <div class="seal">Fresh<br>press</div>
+          </div>
+        </div>
+        <button class="pack-skip" id="fold">Close box <svg class="icon"><use href="#right"/></svg></button>
+      </div>
+    </section>
+    <section id="drinks" aria-labelledby="drinks-title">
+      <button class="bag-button secondary" aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg> Bag <span class="count">0</span></button>
+      <div class="fizz" aria-hidden="true"></div>
+      <div class="soda-info">
+        <div class="eyebrow"><span class="flash">House sodas</span><span class="line"></span>330 ml</div>
+        <h2 id="drinks-title">Arancia</h2>
+        <div class="soda-copy" aria-live="polite"><h3>Blood orange</h3><p></p></div>
+        <button class="buy" id="add-can">Add soda <span class="dash"></span> <span id="can-price"></span><svg class="icon"><use href="#plus"/></svg></button>
+      </div>
+      <div class="cooler">
+        <div class="can-row" role="group" aria-label="Select a soda"></div>
+        <div class="transport">
+          <button class="circle prev" aria-label="Previous soda"><svg class="icon"><use href="#right"/></svg></button>
+          <div id="can-dots"></div>
+          <button class="circle next" aria-label="Next soda"><svg class="icon"><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="kitchen" id="kitchen" aria-label="In the kitchen">
+      <div class="film">
+        <div class="film-info">
+          <div class="eyebrow"><span class="flash">The kitchen</span><span class="line"></span>Behind the pie</div>
+          <div class="captions">
+            <article><h2>48 hours.<br><i>Slow rise.</i></h2><p>Flour, water, salt and yeast. Two days of rest give the dough time to bubble. We stretch it by hand to keep that air in the rim.</p></article>
+            <article><h2>One ladle.<br><i>One spiral.</i></h2><p>We crush San Marzano tomatoes by hand, add a pinch of salt and spread the sauce from the centre out. The edge stays bare.</p></article>
+            <article><h2>90 seconds.<br><i>Full fire.</i></h2><p>The base hits the hot stone. A few quick turns blister the crust all the way around. The hot honey goes on last.</p></article>
+          </div>
+          <div class="chapters" role="group" aria-label="Kitchen steps">
+            <button>01 Dough</button><button>02 Sauce</button><button>03 Fire</button>
+          </div>
+        </div>
+        <div class="photo-stack" aria-hidden="true">
+          <div class="still"><div class="frame"><img loading="lazy" src="assets/stretch.jpg" alt=""></div><b>01 / 03</b><span>Hand stretched</span></div>
+          <div class="still"><div class="frame"><img loading="lazy" src="assets/kitchen.webp" alt=""></div><b>02 / 03</b><span>San Marzano</span></div>
+          <div class="still"><div class="frame"><img loading="lazy" src="assets/kitchen.webp" alt=""></div><b>03 / 03</b><span>Wood fired</span></div>
+        </div>
+        <div class="film-meter"></div>
+      </div>
     </section>
     <section class="club" id="club" aria-labelledby="club-title">
       <figure><img loading="lazy" width="1536" height="1024" src="assets/club.webp" alt="Pepperoni pizza and a turntable on the counter beside the wood-fired oven"></figure>
@@ -107,7 +183,19 @@
         <h2 id="club-title">Dough by day.<br><i>Disco by night.</i></h2>
         <p>We give our dough 48 hours to rise and a minute and a half in the wood oven. Just enough time to flip the record.</p>
         <p>When the lights go down, the booth opens up. Bring a vinyl you love and we’ll give it a spin.</p>
-        <a class="buy" href="#menu">Back to the menu <svg class="icon"><use href="#right"/></svg></a>
+        <a class="buy" href="#encore">Hit the dance floor <svg class="icon"><use href="#right"/></svg></a>
+      </div>
+    </section>
+    <section class="encore" id="encore" aria-label="Disco lights">
+      <div class="light-show" aria-hidden="true"></div>
+      <div class="mirror" aria-hidden="true">
+        <canvas width="740" height="740"></canvas>
+        <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+      </div>
+      <h2>See you on the <i>flip side.</i></h2>
+      <div class="encore-links">
+        <button id="lights" aria-pressed="false">Change lights</button>
+        <a href="#menu">Back to top <svg class="icon"><use href="#right"/></svg></a>
       </div>
     </section>
   </main>

@@ -61,3 +61,29 @@ test('control IDs are unique and SVG symbols resolve', () => {
   }
   assert.match(html,/<button id="shuffle">/)
 })
+test('sodas combine with pizzas, but cannot be used as pizza quarters', () => {
+  const { drinks, isDrink, nameOf } = require('../menu')
+  let cart = change([], [0,1,2,3], 1)
+  for (const [n,drink] of drinks.entries()) {
+    const id = menu.length+n
+    assert.equal(isDrink([id]), true)
+    assert.equal(nameOf([id]), drink.title)
+    assert.equal(change(cart,[id,0,1,2],1),cart)
+    cart = change(cart,[id],2)
+  }
+  assert.deepEqual(restore(JSON.stringify(cart)),cart)
+  assert.equal(total(cart),3900)
+  assert.equal(total(change(cart,[5],-1)),3550)
+  assert.equal(nameOf([0,1,2,3]),'Slice Mixer')
+})
+test('internal links, scripts and media refer to existing targets', () => {
+  const read = name => require('node:fs').readFileSync(resolve(__dirname,'..', name),'utf8')
+  const html = read('index.html')
+  const source = html + read('style.css') + read('extras.css')
+  for (const [,path] of source.matchAll(/(?:src="|href="|url\()(assets\/[\w.\-]+|[\w-]+\.(?:js|css))/g)) {
+    assert.ok(existsSync(resolve(__dirname,'..',path)), path)
+  }
+  for (const [,fragment] of html.matchAll(/href="#([\w-]+)"/g)) {
+    assert.ok(html.includes('id="'+fragment+'"'),fragment)
+  }
+})

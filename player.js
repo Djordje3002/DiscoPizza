@@ -1,5 +1,5 @@
 'use strict'
-const { menu, image, money, unit, total, change, restore, shuffle } = Disco
+const { menu, drinks, isDrink, nameOf, image, money, unit, total, change, restore, shuffle } = Disco
 const $ = (selector, node = document) => node.querySelector(selector)
 const all = (selector, node = document) => [...node.querySelectorAll(selector)]
 const el = (tag, className, text) => {
@@ -198,6 +198,9 @@ const pieces = mix.map((id,i) => {
 function updateMix() {
   pieces.forEach(({node},i) => node.setAttribute('aria-label',positions[i]+', '+menu[mix[i]].title+'. Change flavour'))
   $('#mix-price').textContent = money(unit(mix))
+  $('#packed-pie').replaceChildren(preview(mix))
+  $('#box-price').textContent = money(unit(mix))
+  $('#order-list').replaceChildren(...mix.map(id => el('li','',menu[id].title)))
 }
 function setPart(i,id,wait=0) {
   const {wrapper, select} = pieces[i]
@@ -327,6 +330,11 @@ window.addEventListener('pageshow',layout)
 // Bag entries store recipe indices only. Prices always come from the menu.
 function preview(ids) {
   const node = el('div','preview')
+  if (isDrink(ids)) {
+    node.classList.add('drink-preview')
+    node.append(el('span','can can-'+(ids[0]-menu.length)))
+    return node
+  }
   for (let i=0; i<4; i++) {
     const item = el('div')
     item.append(picture(ids[i] ?? ids[0]))
@@ -346,12 +354,12 @@ function add(ids,source) {
   sync()
   const added = old !== total(bag)
   const toast = $('.toast')
-  toast.textContent = added ? (ids.length === 1 ? menu[ids[0]].title : 'Your mix')+' added to bag' : 'Limit of 99 per pizza'
+  toast.textContent = added ? nameOf(ids)+' added to bag' : 'Limit of 99 per item'
   toast.classList.add('show')
   clearTimeout(toastTimer)
   toastTimer = setTimeout(() => toast.classList.remove('show'),2100)
   if (reduce.matches || !added) return
-  const target = $(ids.length === 1 ? '.top .bag-button' : '.secondary')
+  const target = $('.bag-button',source.closest('section'))
   const start = source.getBoundingClientRect(), end = target.getBoundingClientRect()
   const fly = preview(ids)
   fly.classList.add('fly')
@@ -386,8 +394,9 @@ function renderBag(done=false) {
   }
   bag.forEach(({ids,qty},index) => {
     const row = el('div','cart-row'), info = el('div','row-info')
-    const name = ids.length === 1 ? menu[ids[0]].title : 'Slice Mixer'
+    const name = nameOf(ids)
     info.append(el('strong','',name))
+    if (isDrink(ids)) info.append(el('small','','House soda · 330 ml'))
     if (ids.length === 4) info.append(el('small','',ids.map(id => menu[id].title).join(' / ')))
     const controls = el('div','qty')
     function adjust(by,focusIndex) {
