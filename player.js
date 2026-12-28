@@ -108,7 +108,7 @@ $('.prev').onclick = () => choose(current-1,-1)
 $('.next').onclick = () => choose(current+1,1)
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') setNav(false)
-  if (cart.open || e.target.matches('select, input') || window.scrollY > catalog.offsetHeight*.5 || e.altKey || e.metaKey || e.ctrlKey) return
+  if ($('dialog[open]') || e.target.matches('select, input') || window.scrollY > catalog.offsetHeight*.5 || e.altKey || e.metaKey || e.ctrlKey) return
   if (['ArrowLeft','ArrowRight'].includes(e.key)) {
     e.preventDefault()
     const step = e.key === 'ArrowRight' ? 1 : -1
@@ -330,6 +330,10 @@ window.addEventListener('pageshow',layout)
 // Bag entries store recipe indices only. Prices always come from the menu.
 function preview(ids) {
   const node = el('div','preview')
+  if (Disco.isDessert(ids)) {
+    node.classList.add('sweet-preview','dolce-'+(ids[0]-Disco.dolciStart))
+    return node
+  }
   if (isDrink(ids)) {
     node.classList.add('drink-preview')
     node.append(el('span','can can-'+(ids[0]-menu.length)))
@@ -397,6 +401,7 @@ function renderBag(done=false) {
     const name = nameOf(ids)
     info.append(el('strong','',name))
     if (isDrink(ids)) info.append(el('small','','House soda · 330 ml'))
+    if (Disco.isDessert(ids)) info.append(el('small','','Dolci'))
     if (ids.length === 4) info.append(el('small','',ids.map(id => menu[id].title).join(' / ')))
     const controls = el('div','qty')
     function adjust(by,focusIndex) {

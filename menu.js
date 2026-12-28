@@ -15,9 +15,16 @@ const Disco = (() => {
     { title:'Limone', price:350, label:'Lemon', paper:'#fbe868', ink:'#144f33', note:'Sharp lemon, a little sweetness and a clean, fizzy finish.' },
     { title:'Ciliegia', price:450, label:'Sour cherry', paper:'#ffbacc', ink:'#991536', note:'Tart cherry and a squeeze of lime, with a deep ruby pour.' },
   ]
-  // Keep existing numerical pizza IDs valid. A drink is a single item, never a quarter.
-  const products = [...menu, ...drinks]
-  const isDrink = ids => ids.length === 1 && ids[0] >= menu.length
+  const desserts = [
+    { title:'Tiramisù', price:650, note:'Espresso, mascarpone & cocoa' },
+    { title:'Cannoli', price:500, note:'Ricotta, pistachio & orange zest' },
+    { title:'Gelato', price:450, note:'Pistachio & a cherry on top' },
+  ]
+  // Append new items without changing the IDs in saved bags.
+  const products = [...menu, ...drinks, ...desserts]
+  const dolciStart = menu.length + drinks.length
+  const isDrink = ids => ids.length === 1 && ids[0] >= menu.length && ids[0] < dolciStart
+  const isDessert = ids => ids.length === 1 && ids[0] >= dolciStart && ids[0] < products.length
   const nameOf = ids => ids.length === 1 ? products[ids[0]].title : 'Slice Mixer'
   const image = id => 'assets/' + menu[id].id + '.webp'
   const money = cents => '€' + (cents / 100).toFixed(cents % 100 ? 2 : 0)
@@ -50,6 +57,6 @@ const Disco = (() => {
     if (ids.join() === previous.join()) ids.push(ids.shift())
     return ids
   }
-  return { menu, drinks, isDrink, nameOf, image, money, unit, total, change, restore, shuffle }
+  return { menu, drinks, desserts, dolciStart, isDrink, isDessert, nameOf, image, money, unit, total, change, restore, shuffle }
 })()
 if (typeof module === 'object') module.exports = Disco
